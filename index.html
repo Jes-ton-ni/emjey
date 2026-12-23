@@ -35,6 +35,17 @@ dialog::backdrop{background:#0b1230cc}
 dialog .photo{cursor:default}
 dialog form button{font:inherit;padding:.3rem 1.5rem;cursor:pointer}
 .ans{border-radius:99px;font:inherit;padding:.4rem 1.6rem;margin:.4rem;border:2px solid var(--red);background:var(--paper);color:var(--ink);cursor:pointer}
+body{background:linear-gradient(#c4e3fa,#eaf6fe 40%,#d6ecfb);min-height:100vh}
+main{max-width:40rem;padding:2.5rem 1.25rem 4rem}
+h1{margin:0 0 1rem;text-wrap:balance}
+#site>h1+p{background:#fbfdffcc;border-radius:24px;padding:1rem;margin:0 auto 2rem;max-width:32rem}
+#count{display:block}
+h2{margin:4rem 0 1.25rem}
+h2::after{content:"♥";display:block;font:1rem/1 serif;color:#e9a3b9;margin-top:.4rem}
+h2+div:not(.grid),#lock{background:#fbfdffcc;border-radius:24px;padding:1.5rem 1rem;box-shadow:0 8px 24px #4a7db025}
+#lock{margin-top:15vh}
+details{box-shadow:0 8px 24px #4a7db030}
+button.ans{background:#4a7db0;border-color:#4a7db0;color:#fff}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 </style>
 </head>
@@ -45,6 +56,7 @@ dialog form button{font:inherit;padding:.3rem 1.5rem;cursor:pointer}
 <p id="msg" aria-live="polite"></p></div>
 <div id="site" hidden>
 <h1>Happy anniversary, partner in crime</h1>
+<p style="text-align:center">Together since December 24, 2024, 11:00 PM<br><strong id="count" style="font-size:1.4rem;color:var(--red)"></strong></p>
 <details id="box">
 <summary>Anniversary report. May cause blushing. Tap to open.</summary>
 <div class="letter">
@@ -68,6 +80,9 @@ dialog form button{font:inherit;padding:.3rem 1.5rem;cursor:pointer}
 <dialog id="view" aria-label="Photo"><div id="big"></div><p id="cap"></p><form method="dialog"><button>Close</button></form></dialog>
 <script src="photos.js"></script>
 <script>
+const START=Date.parse('2024-12-24T23:00:00+08:00');
+const tick=()=>{const s=Math.max(0,Math.floor((Date.now()-START)/1000));count.textContent=Math.floor(s/86400)+' days, '+Math.floor(s/3600)%24+' hours, '+Math.floor(s/60)%60+' minutes, '+s%60+' seconds'};
+tick();setInterval(tick,1000);
 const KEY='forever';
 const reveal=()=>{lock.hidden=true;site.hidden=false;box.open=true};
 unlock.onclick=()=>{if(pw.value.trim().toLowerCase()===KEY)reveal();else msg.textContent='Nope. Hint: how long you’re stuck with me.'};
