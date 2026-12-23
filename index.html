@@ -44,24 +44,24 @@ dialog form button{font:inherit;padding:.3rem 1.5rem;cursor:pointer}
 <input class="ans" id="pw" type="password" autocomplete="off"> <button class="ans" id="unlock">Unlock</button>
 <p id="msg" aria-live="polite"></p></div>
 <div id="site" hidden>
-<h1>Official notice: you are adored</h1>
+<h1>Happy anniversary, partner in crime</h1>
 <details id="box">
-<summary>Confidential. May cause blushing. Tap to open.</summary>
+<summary>Anniversary report. May cause blushing. Tap to open.</summary>
 <div class="letter">
 <p>Dear Thief,</p>
-<p>It has come to my attention that you have stolen my heart, most of my blanket and at least half of my fries. I have reviewed the evidence and decided not to press charges.</p>
+<p>It is our anniversary, and it has come to my attention that you have stolen my heart, most of my blanket and at least half of my fries. I have reviewed the evidence and decided not to press charges.</p>
 <p>You make boring errands feel like dates. You laugh at my jokes, including the ones that did not earn it. That is either true love or excellent acting, and I accept both.</p>
-<p>Your sentence is life with me, with no chance of parole and unlimited hugs. I would pick you again, even knowing about the blanket.</p>
+<p>Your sentence has been reviewed and extended: another year with me, with no chance of parole and unlimited hugs. I would pick you again, even knowing about the blanket.</p>
 <p class="sign">Hopelessly yours,<br>Your favorite victim</p>
 </div>
 </details>
-<h2>Exhibits of the crime</h2>
+<h2>Our story, in evidence</h2>
 <div class="grid" id="grid"></div>
 <p style="text-align:center"><button class="ans" id="next">Next exhibit</button></p>
 <h2>Reasons I love you</h2>
 <div style="text-align:center"><p id="why" aria-live="polite">There are many. Start anywhere.</p><button class="ans" id="more">Tell me one</button></div>
 <h2>One last question</h2>
-<div style="text-align:center;min-height:11rem"><p id="ask" aria-live="polite">Do you love me too?</p>
+<div style="text-align:center;min-height:11rem"><p id="ask" aria-live="polite">Do you want another year with me?</p>
 <button class="ans" id="yes">Yes</button> <button class="ans" id="no">No</button></div>
 </div>
 </main>
@@ -80,8 +80,9 @@ more.onclick=()=>why.textContent=reasons[r++%reasons.length];
 const pleas=['Are you sure? I have snacks.','Think of the fries.','That button is mostly decorative.','My lawyer says you meant yes.'];
 let n=0,size=1;
 no.onclick=()=>{ask.textContent=pleas[n++%pleas.length];size=Math.min(size+.2,2);yes.style.fontSize=size+'em'};
-yes.onclick=()=>{ask.textContent='Correct answer. Your prize is me. No refunds. ♥';no.hidden=true};
-photos.forEach((p,i)=>{
+yes.onclick=()=>{ask.textContent='Correct answer. Happy anniversary. No refunds. ♥';no.hidden=true};
+const list=typeof photos!=='undefined'?photos:[{src:'',caption:'photos.js did not load. Check its name, folder and commas.'}];
+list.forEach((p,i)=>{
 const f=document.createElement('figure'),b=document.createElement('button');
 b.className='photo';b.setAttribute('aria-label','Enlarge: '+p.caption);
 const art=()=>{if(!p.src)return document.createTextNode('♥');const i=new Image();i.src=p.src;i.alt=p.caption;return i};
