@@ -92,7 +92,7 @@ const START=Date.parse('2024-12-24T23:00:00+08:00');
 const tick=()=>{const s=Math.max(0,Math.floor((Date.now()-START)/1000));count.textContent=Math.floor(s/86400)+' days, '+Math.floor(s/3600)%24+' hours, '+Math.floor(s/60)%60+' minutes, '+s%60+' seconds'};
 tick();setInterval(tick,1000);
 const KEY='forever';
-const reveal=()=>{lock.hidden=true;site.hidden=false;box.open=true};
+const reveal=()=>{lock.hidden=true;site.hidden=false};
 unlock.onclick=()=>{if(pw.value.trim().toLowerCase()===KEY)reveal();else msg.textContent='Nope. Hint: how long you’re stuck with me.'};
 pw.onkeydown=e=>{if(e.key==='Enter')unlock.click()};
 if(location.hash==='#'+KEY)reveal();
